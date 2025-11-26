@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* CSS custom properties must be declared in a valid selector (e.g. :root)
+   so the browser exposes them globally. Replacing the invalid `@theme`
+   block with `:root`. */
+:root {
+  --color-my-blue-dark: #0e95c1;
+  --color-my-blue-light: #bad4de;
+  --color-my-red-light: #f7f0f0;
+  --color-my-red-dark: #d02f40;
+  --color-my-gray: #1f1f1f;
+}
+
+/* Terminal window styles for the About section */
+.terminal-window {
+  background: linear-gradient(180deg, rgba(15,17,19,1) 0%, rgba(20,23,26,1) 100%);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--color-my-blue-light);
+}
+.terminal-top {
+  background: rgba(0,0,0,0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.term-btn { display: inline-block; }
+.terminal-body { background: transparent; }
+.terminal-body pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Courier New', monospace; font-size: 0.95rem; }
+.terminal-body .prompt { color: var(--color-my-blue-dark); }
+.terminal-body .cursor {
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  background: var(--color-my-blue-light);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+
+/* small responsive tweak */
+@media (max-width: 640px) {
+  .terminal-body pre { font-size: 0.88rem; }
+}
+
+/* Floating ASCII art animation */
+@keyframes float {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(calc(100% - 150px));
+  }
+  50% {
+    transform: translateX(calc(50% - 75px));
+  }
+  75% {
+    transform: translateX(calc(100% - 150px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.floating-ascii {
+  animation: float 12s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform;
+  position: relative;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .floating-ascii {
+    animation: none;
+  }
+}
+
+/* Minimal contact form styles */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.contact-minimal {
+  background: rgba(255,255,255,0.03);
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 100%;
+}
+.contact-minimal .field { display: block; }
+.contact-minimal input,
+.contact-minimal textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  padding: 0.5rem 0.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.contact-minimal input::placeholder,
+.contact-minimal textarea::placeholder { color: rgba(255,255,255,0.6); }
+.contact-minimal input:focus,
+.contact-minimal textarea:focus {
+  border-bottom-color: var(--color-my-blue-dark);
+  box-shadow: 0 6px 18px rgba(14,149,193,0.06);
+}
+.contact-minimal textarea { min-height: 92px; resize: vertical; }
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background 160ms ease, transform 120ms ease, border-color 160ms ease;
+}
+.submit-btn:hover { background: rgba(255,255,255,0.03); transform: translateY(-1px); }
+.contact-error { color: #f5d29a; }
+
+@media (max-width: 640px) {
+  .contact-minimal { padding: .75rem; }
+  .contact-minimal textarea { min-height: 72px; }
+}
